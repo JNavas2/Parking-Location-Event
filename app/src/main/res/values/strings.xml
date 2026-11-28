@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Parking Location Event</string>
+    <string name="reminder_in_minutes">Reminder in (minutes):</string>
+    <string name="default_reminder_minutes">55</string>
+    <string name="action_remind">🔔 Remind</string>
+    <string name="action_silent">🔕 Silent</string>
+    <string name="action_cancel">✕ Cancel</string>
+</resources>

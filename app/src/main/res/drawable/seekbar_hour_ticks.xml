@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 1 hour (60 / 240 = 25% from start) -->
+    <item android:gravity="center_vertical|start">
+        <inset android:insetLeft="72dp">
+            <shape android:shape="rectangle">
+                <size android:width="2dp" android:height="10dp" />
+                <solid android:color="#8049454F" />
+            </shape>
+        </inset>
+    </item>
+</layer-list>
