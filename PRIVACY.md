@@ -18,4 +18,4 @@ All preferences (selected calendar ID and default reminder duration) are stored 
 ## Contact
 
 For questions, feedback, or support regarding this Privacy Policy or the App, please open an issue on the project's GitHub repository:  
-https://github.com/JohnNavas/Parking-Location-Event/issues
+https://github.com/JNavas2/Parking-Location-Event/issues
