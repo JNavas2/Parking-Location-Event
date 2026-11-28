@@ -1,4 +1,4 @@
-# Parking Location Event
+# Parking Location Event (Android app)
 
 Save your parking location quickly & easily to your Google Calendar with an optional reminder Notification.  
 **No ads, tracking, or data collection!**
