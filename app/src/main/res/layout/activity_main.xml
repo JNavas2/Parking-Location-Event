@@ -23,7 +23,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Welcome to\nParking Location Event"
+                android:text="Settings for\nParking Location Event"
                 android:textSize="22sp"
                 android:textStyle="bold" />
 

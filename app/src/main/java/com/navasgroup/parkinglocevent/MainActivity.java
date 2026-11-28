@@ -1,6 +1,7 @@
 package com.navasgroup.parkinglocevent;
 
 import android.Manifest;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.location.Location;
 import android.media.AudioManager;
@@ -30,6 +31,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends AppCompatActivity {
+
+    public static final String ACTION_SETTINGS = "com.navasgroup.parkinglocevent.ACTION_SETTINGS";
 
     private ScrollView setupContainer;
     private CheckBox enableRemindersCheckbox;
@@ -89,8 +92,19 @@ public class MainActivity extends AppCompatActivity {
         locationHelper = new LocationHelper(this);
 
         bindViews();
+        handleLaunchIntent(getIntent());
+    }
 
-        if (parkingPrefs.getCalendarId() <= 0L) {
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleLaunchIntent(intent);
+    }
+
+    private void handleLaunchIntent(Intent intent) {
+        boolean openSettings = intent != null && ACTION_SETTINGS.equals(intent.getAction());
+        if (openSettings || parkingPrefs.getCalendarId() <= 0L) {
             enterSetupMode(null);
         } else {
             enterActionMode();

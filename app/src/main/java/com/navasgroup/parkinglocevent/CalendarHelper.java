@@ -158,8 +158,16 @@ public class CalendarHelper {
             throw new IllegalStateException("Calendar provider rejected the event. Verify the selected calendar still exists.");
         }
 
+        long eventId = ContentUris.parseId(eventUri);
+
+        // Strip any default reminders automatically attached by the calendar provider
+        contentResolver.delete(
+                CalendarContract.Reminders.CONTENT_URI,
+                CalendarContract.Reminders.EVENT_ID + " = ?",
+                new String[]{String.valueOf(eventId)}
+        );
+
         if (withReminder) {
-            long eventId = ContentUris.parseId(eventUri);
             ContentValues reminderValues = new ContentValues();
             reminderValues.put(CalendarContract.Reminders.EVENT_ID, eventId);
             reminderValues.put(CalendarContract.Reminders.MINUTES, 0);
