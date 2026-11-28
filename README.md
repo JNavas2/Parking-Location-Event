@@ -1,7 +1,7 @@
 # Parking Location Event (Android app)
 
 Save your parking location quickly & easily to your Google Calendar with an optional reminder Notification.  
-No ads, tracking, or data collection!
+Open source — no ads, tracking, or data collection!
 
 ## Instructions
 
@@ -21,3 +21,7 @@ To change your reminder preference or target calendar later, long press the **Pa
 - **Quick Settings Access:** Long press the app icon on your home screen and select **Settings** anytime to update your target calendar or toggle parking reminders.
 - **Native Android Integration:** Because your spot is saved directly to your Google Calendar, it automatically appears on your Android At a Glance widget, lock screen, smartwatch, and calendar across all your devices.
 - **Zero Overhead & 100% Private:** No accounts to create, no background battery drain, no ads, and no telemetry—your location data goes strictly from your device to your chosen calendar.
+
+## Open Source
+
+**Parking Location Event** is free and open-source software. Source code, release notes, and issue tracking are available in this repository under the project's `LICENSE`.

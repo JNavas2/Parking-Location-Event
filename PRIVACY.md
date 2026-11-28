@@ -4,7 +4,7 @@
 
 ## Overview
 
-Parking Location Event ("the App") is designed with strict user privacy in mind. The App does not collect, store, transmit, or share any personal data with the developer or any third parties.
+Parking Location Event ("the App") is free and open-source software designed with strict user privacy in mind. The App does not collect, store, transmit, or share any personal data with the developer or any third parties.
 
 ## Permissions & Data Usage
 
@@ -14,6 +14,10 @@ Parking Location Event ("the App") is designed with strict user privacy in mind.
 ## Data Storage & Third-Party Sharing
 
 All preferences (selected calendar ID and default reminder duration) are stored locally on your device. No analytics SDKs, advertising networks, or tracking technologies are included in the App.
+
+## Open Source Transparency
+
+The full source code for Parking Location Event is publicly available on GitHub (`https://github.com/JNavas2/Parking-Location-Event`) so anyone can inspect and verify its privacy and data-handling behavior.
 
 ## Contact
 
