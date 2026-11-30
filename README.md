@@ -22,3 +22,7 @@ To change your reminder preference or target calendar later, long press the **Pa
 - **Native Android Integration:** Because your spot is saved directly to your Google Calendar, it automatically appears on your Android At a Glance widget, lock screen, smartwatch, and calendar across all your devices.
 - **Zero Overhead & 100% Private:** No accounts to create, no background battery drain, no ads, and no telemetry—your location data goes strictly from your device to your chosen calendar.
 - **Open Source:** Parking Location Event is free, open-source software (FOSS). Source code, release notes, and issue tracking are available in this repository under the project's MIT `LICENSE`.
+
+## Known Issues
+
+1. **Default Notifications:** Google Calendar automatically applies a calendar's default notifications to silent events. For truly silent events with no notifications, use a Google Calendar (such as a dedicated 'Parking' calendar) with _no default event notifications_.
