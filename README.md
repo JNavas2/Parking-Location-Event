@@ -3,6 +3,16 @@
 Save your parking location quickly & easily to your Google Calendar with an optional reminder Notification.  
 Open source — no ads, tracking, or data collection!
 
+## Parking Calendar
+
+Parking events can be saved in your main Google Calendar, but it can be advantageous to create a new Google Calendar just for parking: 
+1. No parking clutter in your main Calendar.
+2. Control parking visibility on each of multiple devices.
+3. Avoid default Calendar Notification confusion.
+4. Dedicated parking log.
+
+See [Create a New Calendar - Google Calendar Help](https://support.google.com/calendar/answer/37095)
+
 ## Instructions
 
 1. Grant **Calendar** and **Precise Location** permissions if prompted.
