@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -23,7 +24,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Settings for\nParking Location Event"
+                android:text="@string/settings_title"
                 android:textSize="22sp"
                 android:textStyle="bold" />
 
@@ -31,7 +32,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Save your parking location quickly &amp; easily to your Google Calendar with an optional reminder Notification. No ads, tracking, or data collection!"
+                android:text="@string/settings_subtitle"
                 android:textSize="14sp"
                 android:textStyle="italic" />
 
@@ -39,7 +40,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:text="Instructions:\n1. Grant Calendar and Precise Location permissions if prompted.\n2. Choose whether to enable parking reminders and select the target calendar.\n3. Tap 'Save and Close'.\n\nOn future launches, your parking spot is recorded immediately as a 'Parking Location' calendar event with a Google Maps link."
+                android:text="@string/settings_instructions"
                 android:textSize="13sp" />
 
             <CheckBox
@@ -49,7 +50,7 @@
                 android:layout_marginTop="10dp"
                 android:checked="true"
                 android:minHeight="40dp"
-                android:text="Enable parking reminders"
+                android:text="@string/enable_parking_reminders"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -58,7 +59,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Select Target Calendar (Write Access):"
+                android:text="@string/select_target_calendar"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:visibility="gone" />
@@ -82,7 +83,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:gravity="center"
-                    android:text="Refresh Calendars" />
+                    android:text="@string/refresh_calendars" />
 
                 <Button
                     android:id="@+id/saveAndCloseButton"
@@ -91,7 +92,7 @@
                     android:layout_marginTop="4dp"
                     android:enabled="true"
                     android:gravity="center"
-                    android:text="Save and Close" />
+                    android:text="@string/save_and_close" />
             </LinearLayout>
 
             <TextView
@@ -102,6 +103,59 @@
                 android:textColor="#B00020"
                 android:textSize="13sp"
                 android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/reviewButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="14dp"
+                    android:text="@string/button_review"
+                    android:textColor="#1B1B1B"
+                    app:backgroundTint="#DFF2E1"
+                    app:strokeColor="#6B9E70"
+                    app:strokeWidth="1dp" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <Button
+                    android:id="@+id/issueButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="14dp"
+                    android:text="@string/button_issue"
+                    android:textColor="#1B1B1B"
+                    app:backgroundTint="#FFF6CC"
+                    app:strokeColor="#B89B30"
+                    app:strokeWidth="1dp" />
+
+                <Button
+                    android:id="@+id/helpButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="14dp"
+                    android:text="@string/button_help"
+                    android:textColor="#1B1B1B"
+                    app:backgroundTint="#DCEEFF"
+                    app:strokeColor="#5C8EC2"
+                    app:strokeWidth="1dp" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 
@@ -127,7 +181,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:gravity="center"
-            android:text="Saving parking location..."
+            android:text="@string/saving_parking_location"
             android:textSize="16sp" />
     </LinearLayout>
 

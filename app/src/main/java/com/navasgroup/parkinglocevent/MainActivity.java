@@ -1,11 +1,13 @@
 package com.navasgroup.parkinglocevent;
 
 import android.Manifest;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.location.Location;
 import android.media.AudioManager;
 import android.media.ToneGenerator;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -34,12 +36,24 @@ public class MainActivity extends AppCompatActivity {
 
     public static final String ACTION_SETTINGS = "com.navasgroup.parkinglocevent.ACTION_SETTINGS";
 
+    private static final String URL_REVIEW_MARKET =
+            "market://details?id=com.navasgroup.parkinglocevent";
+    private static final String URL_REVIEW_WEB =
+            "https://play.google.com/store/apps/details?id=com.navasgroup.parkinglocevent";
+    private static final String URL_ISSUE =
+            "https://github.com/JNavas2/Parking-Location-Event/issues";
+    private static final String URL_HELP =
+            "https://github.com/JNavas2/Parking-Location-Event/blob/main/README.md";
+
     private ScrollView setupContainer;
     private CheckBox enableRemindersCheckbox;
     private TextView calendarListLabel;
     private RadioGroup calendarRadioGroup;
     private Button saveAndCloseButton;
     private Button refreshCalendarsButton;
+    private Button reviewButton;
+    private Button issueButton;
+    private Button helpButton;
     private TextView setupErrorText;
 
     private LinearLayout actionContainer;
@@ -69,15 +83,15 @@ public class MainActivity extends AppCompatActivity {
                     if (calendarGranted) {
                         loadWritableCalendars();
                     } else {
-                        showSetupError("Calendar permission is required to read writable calendars on this device.");
+                        showSetupError(getString(R.string.error_calendar_permission));
                     }
                 } else {
                     if (calendarGranted && preciseLocationGranted) {
                         verifyCalendarAndExecute();
                     } else if (!preciseLocationGranted) {
-                        fallbackToSetupWithError("Precise Location permission is required (not Approximate). Please allow Precise location in App Info > Permissions.");
+                        fallbackToSetupWithError(getString(R.string.error_precise_location_required));
                     } else {
-                        fallbackToSetupWithError("Calendar permission is required to save your parking location.");
+                        fallbackToSetupWithError(getString(R.string.error_calendar_save_permission));
                     }
                 }
             });
@@ -125,6 +139,9 @@ public class MainActivity extends AppCompatActivity {
         calendarRadioGroup = findViewById(R.id.calendarRadioGroup);
         saveAndCloseButton = findViewById(R.id.saveAndCloseButton);
         refreshCalendarsButton = findViewById(R.id.refreshCalendarsButton);
+        reviewButton = findViewById(R.id.reviewButton);
+        issueButton = findViewById(R.id.issueButton);
+        helpButton = findViewById(R.id.helpButton);
         setupErrorText = findViewById(R.id.setupErrorText);
 
         actionContainer = findViewById(R.id.actionContainer);
@@ -191,18 +208,44 @@ public class MainActivity extends AppCompatActivity {
 
             if (selectedCalendarId > 0L) {
                 parkingPrefs.setCalendarId(selectedCalendarId);
-                Toast.makeText(this, "Settings saved", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.toast_settings_saved, Toast.LENGTH_SHORT).show();
             } else {
                 parkingPrefs.clearCalendarId();
-                Toast.makeText(this, "No workable calendar selected. Setup will appear on next launch.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.toast_no_calendar_selected, Toast.LENGTH_SHORT).show();
             }
             finish();
         });
+
+        reviewButton.setOnClickListener(v -> openPlayStoreReview());
+        issueButton.setOnClickListener(v -> openExternalUrl(URL_ISSUE));
+        helpButton.setOnClickListener(v -> openExternalUrl(URL_HELP));
 
         if (hasCalendarPermissions()) {
             loadWritableCalendars();
         } else {
             requestAllPermissions();
+        }
+    }
+
+    private void openPlayStoreReview() {
+        try {
+            Intent marketIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(URL_REVIEW_MARKET));
+            marketIntent.setPackage("com.android.vending");
+            marketIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(marketIntent);
+        } catch (ActivityNotFoundException e) {
+            openExternalUrl(URL_REVIEW_WEB);
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.toast_unable_open_link, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void openExternalUrl(String url) {
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            startActivity(intent);
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.toast_unable_open_link, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -219,7 +262,7 @@ public class MainActivity extends AppCompatActivity {
                 List<CalendarHelper.CalendarItem> calendars = calendarHelper.queryWritableGoogleCalendars();
                 mainHandler.post(() -> {
                     if (calendars.isEmpty()) {
-                        showSetupError("No writable Google calendars found on this device. Make sure a Google account is added in Android Settings > Accounts and Calendar sync is enabled.");
+                        showSetupError(getString(R.string.error_no_writable_calendars));
                         return;
                     }
 
@@ -238,8 +281,10 @@ public class MainActivity extends AppCompatActivity {
                     }
                 });
             } catch (Exception e) {
-                mainHandler.post(() -> showSetupError("Error reading calendars: " +
-                        (e.getLocalizedMessage() != null ? e.getLocalizedMessage() : "Unknown error")));
+                String detail = e.getLocalizedMessage() != null
+                        ? e.getLocalizedMessage()
+                        : getString(R.string.error_unknown);
+                mainHandler.post(() -> showSetupError(getString(R.string.error_reading_calendars_fmt, detail)));
             }
         });
     }
@@ -256,7 +301,7 @@ public class MainActivity extends AppCompatActivity {
         setupContainer.setVisibility(View.GONE);
         actionContainer.setVisibility(View.VISIBLE);
         actionProgress.setVisibility(View.VISIBLE);
-        statusText.setText("Checking calendar...");
+        statusText.setText(R.string.status_checking_calendar);
 
         if (hasCalendarPermissions() && hasPreciseLocationPermission()) {
             verifyCalendarAndExecute();
@@ -268,7 +313,7 @@ public class MainActivity extends AppCompatActivity {
     private void verifyCalendarAndExecute() {
         long calendarId = parkingPrefs.getCalendarId();
         if (calendarId <= 0L) {
-            enterSetupMode("No calendar selected. Please choose a calendar.");
+            enterSetupMode(getString(R.string.error_no_calendar_selected));
             return;
         }
 
@@ -276,7 +321,7 @@ public class MainActivity extends AppCompatActivity {
             boolean workable = calendarHelper.isCalendarWorkable(calendarId);
             mainHandler.post(() -> {
                 if (!workable) {
-                    fallbackToSetupWithError("Saved calendar is no longer available or writable. Please select a calendar.");
+                    fallbackToSetupWithError(getString(R.string.error_calendar_unavailable));
                 } else {
                     acquireGpsAndProceed(calendarId);
                 }
@@ -286,12 +331,12 @@ public class MainActivity extends AppCompatActivity {
 
     private void acquireGpsAndProceed(long calendarId) {
         actionProgress.setVisibility(View.VISIBLE);
-        statusText.setText("Acquiring precise GPS lock...");
+        statusText.setText(R.string.status_acquiring_gps);
 
         locationHelper.acquirePreciseLocation(new LocationHelper.Callback() {
             @Override
             public void onProgress(float accuracyMeters) {
-                statusText.setText(String.format(Locale.US, "Refining GPS (±%.0fm)...", accuracyMeters));
+                statusText.setText(getString(R.string.status_refining_gps_fmt, accuracyMeters));
             }
 
             @Override
@@ -313,7 +358,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         actionProgress.setVisibility(View.GONE);
-        statusText.setText("Set parking reminder");
+        statusText.setText(R.string.status_set_parking_reminder);
 
         ReminderDialogHelper.show(
                 this,
@@ -345,7 +390,7 @@ public class MainActivity extends AppCompatActivity {
             boolean withReminder
     ) {
         actionProgress.setVisibility(View.VISIBLE);
-        statusText.setText("Saving to calendar...");
+        statusText.setText(R.string.status_saving_to_calendar);
 
         executor.execute(() -> {
             try {
@@ -367,9 +412,10 @@ public class MainActivity extends AppCompatActivity {
                     finish();
                 });
             } catch (Exception e) {
-                mainHandler.post(() -> fallbackToSetupWithError(
-                        e.getLocalizedMessage() != null ? e.getLocalizedMessage() : "Failed to save calendar event."
-                ));
+                String errorMsg = e.getLocalizedMessage() != null
+                        ? e.getLocalizedMessage()
+                        : getString(R.string.error_failed_save_event);
+                mainHandler.post(() -> fallbackToSetupWithError(errorMsg));
             }
         });
     }

@@ -6,4 +6,37 @@
     <string name="action_remind">🔔 Remind</string>
     <string name="action_silent">🔕 Silent</string>
     <string name="action_cancel">✕ Cancel</string>
+
+    <string name="settings_title">Settings for\nParking Location Event</string>
+    <string name="settings_subtitle">Save your parking location quickly &amp; easily to your Google Calendar with an optional reminder Notification. No ads, tracking, or data collection!</string>
+    <string name="settings_instructions">Instructions:\n1. Grant Calendar and Precise Location permissions if prompted.\n2. Choose whether to enable parking reminders and select the target calendar.\n3. Tap \'Save and Close\'.\n\nOn future launches, your parking spot is recorded immediately as a \'Parking Location\' calendar event with a Google Maps link.</string>
+    <string name="enable_parking_reminders">Enable parking reminders</string>
+    <string name="select_target_calendar">Select Target Calendar (Write Access):</string>
+    <string name="refresh_calendars">Refresh Calendars</string>
+    <string name="save_and_close">Save and Close</string>
+    <string name="saving_parking_location">Saving parking location...</string>
+
+    <string name="button_review">Review</string>
+    <string name="button_issue">Issue</string>
+    <string name="button_help">Help</string>
+
+    <string name="error_calendar_permission">Calendar permission is required to read writable calendars on this device.</string>
+    <string name="error_precise_location_required">Precise Location permission is required (not Approximate). Please allow Precise location in App Info &gt; Permissions.</string>
+    <string name="error_calendar_save_permission">Calendar permission is required to save your parking location.</string>
+    <string name="error_no_writable_calendars">No writable Google calendars found on this device. Make sure a Google account is added in Android Settings &gt; Accounts and Calendar sync is enabled.</string>
+    <string name="error_reading_calendars_fmt">Error reading calendars: %1$s</string>
+    <string name="error_unknown">Unknown error</string>
+    <string name="error_no_calendar_selected">No calendar selected. Please choose a calendar.</string>
+    <string name="error_calendar_unavailable">Saved calendar is no longer available or writable. Please select a calendar.</string>
+    <string name="error_failed_save_event">Failed to save calendar event.</string>
+
+    <string name="status_checking_calendar">Checking calendar...</string>
+    <string name="status_acquiring_gps">Acquiring precise GPS lock...</string>
+    <string name="status_refining_gps_fmt">Refining GPS (±%1$.0fm)...</string>
+    <string name="status_set_parking_reminder">Set parking reminder</string>
+    <string name="status_saving_to_calendar">Saving to calendar...</string>
+
+    <string name="toast_settings_saved">Settings saved</string>
+    <string name="toast_no_calendar_selected">No workable calendar selected. Setup will appear on next launch.</string>
+    <string name="toast_unable_open_link">Unable to open link.</string>
 </resources>
