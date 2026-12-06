@@ -1,0 +1,16 @@
+name: Other
+description: Questions, documentation feedback, or anything that doesn't fit Bug or Feature request.
+title: "[Other]: "
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Share your question, feedback, or note.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Optional links, screenshots, or extra information.
