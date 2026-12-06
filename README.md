@@ -33,6 +33,6 @@ To change your reminder preference or target calendar later, long press the **Pa
 - **Zero Overhead & 100% Private:** No accounts to create, no background battery drain, no ads, and no telemetry—your location data goes strictly from your device to your chosen calendar.
 - **Open Source:** Parking Location Event is free, open-source software (FOSS). Source code, release notes, and issue tracking are available in this repository under the project's MIT `LICENSE`.
 
-## Known Issues
+## Issues and Support
 
-1. **Default Notifications:** Google Calendar automatically applies a calendar's default notifications to silent events. For truly silent events with no notifications, use a Google Calendar (such as a dedicated 'Parking' calendar) with _no default event notifications_.
+- See **[Frequently Asked Questions (FAQ)](https://github.com/JNavas2/Parking-Location-Event/blob/main/FAQ.md)**.
