@@ -27,10 +27,10 @@ To change your reminder preference or target calendar later, long press the **Pa
 
 - **One-Tap Logging:** Every launch after setup captures your precise GPS coordinates and creates a `Parking Location` calendar event with accuracy reading.
 - **Find Your Car:** The calendar event includes a clickable Google Maps link that can give you directions back to your parked car.
-- **Flexible Parking Reminders:** Set a reminder from 5 minutes up to 4 hours using the quick slider (or enter a custom duration directly), or save silently with no notification.
+- **Flexible Parking Reminders:** Set a reminder from 5 minutes up to 4 hours using the quick slider (or enter a custom duration directly), or save silently with no Notification.
 - **Quick Settings Access:** Long press the app icon on your home screen and select **Settings** anytime to update your target calendar or toggle parking reminders.
 - **Native Android Integration:** Because your spot is saved directly to your Google Calendar, it automatically appears on your Android At a Glance widget, lock screen, smartwatch, and calendar across all your devices.
-- **Zero Overhead & 100% Private:** No accounts to create, no background battery drain, no ads, and no telemetry—your location data goes strictly from your device to your chosen calendar.
+- **Zero Overhead & 100% Private:** No accounts to create, no background operation or battery drain, no ads, and no telemetry—your location data goes strictly from your device to your chosen calendar.
 - **Open Source:** Parking Location Event is free, open-source software (FOSS). Source code, release notes, and issue tracking are available in this repository under the project's MIT `LICENSE`.
 
 ## Issues and Support
