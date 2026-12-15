@@ -1,5 +1,11 @@
 # Frequently Asked Questions (FAQ)
 
+## Why is my calendar event not in my calendar?   
+It can take a minute or so for a new parking event to be synced to your calendar, so please be patient.
+
+## What if I need longer than 4-hour reminder?   
+Enter the desired time in minutes (which can exceed 4 hours) into the reminder text box. 
+
 ## Why is the calendar list empty in app Settings?
 An empty calendar list usually means one of two things:
 - **Calendar permission wasn't granted (or was denied):** The app needs Calendar permission to read available calendars and write parking events. Check your Android app permissions for **Parking Location Event** and allow Calendar access.
