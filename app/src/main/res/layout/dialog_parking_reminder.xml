@@ -61,51 +61,83 @@
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/reminderButtonRow"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="18dp"
-        android:gravity="center"
+        android:gravity="center_vertical"
         android:orientation="horizontal">
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRemind"
-            android:layout_width="0dp"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:insetLeft="0dp"
             android:insetRight="0dp"
             android:maxLines="1"
-            android:paddingHorizontal="6dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="14dp"
             android:text="@string/action_remind"
-            android:textSize="13sp" />
+            android:textColor="#1B1B1B"
+            android:textSize="13sp"
+            app:backgroundTint="#DFF2E1"
+            app:strokeColor="#6B9E70"
+            app:strokeWidth="1dp" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSilent"
             style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:layout_weight="1"
             android:insetLeft="0dp"
             android:insetRight="0dp"
             android:maxLines="1"
-            android:paddingHorizontal="6dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="14dp"
             android:text="@string/action_silent"
-            android:textSize="13sp" />
+            android:textColor="#1B1B1B"
+            android:textSize="13sp"
+            app:backgroundTint="#DCEEFF"
+            app:strokeColor="#5C8EC2"
+            app:strokeWidth="1dp" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancel"
             style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:layout_weight="1"
             android:insetLeft="0dp"
             android:insetRight="0dp"
             android:maxLines="1"
-            android:paddingHorizontal="6dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="14dp"
             android:text="@string/action_cancel"
-            android:textSize="13sp" />
+            android:textColor="#1B1B1B"
+            android:textSize="13sp"
+            app:backgroundTint="#ECEEF0"
+            app:strokeColor="#8A9099"
+            app:strokeWidth="1dp" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
     </LinearLayout>
 
 </LinearLayout>

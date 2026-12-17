@@ -43,9 +43,12 @@ public class ReminderDialogHelper {
         View dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_parking_reminder, null);
         SeekBar seekBar = dialogView.findViewById(R.id.reminderSeekBar);
         EditText minutesEdit = dialogView.findViewById(R.id.reminderMinutesEdit);
+        View buttonRow = dialogView.findViewById(R.id.reminderButtonRow);
         Button btnRemind = dialogView.findViewById(R.id.btnRemind);
         Button btnSilent = dialogView.findViewById(R.id.btnSilent);
         Button btnCancel = dialogView.findViewById(R.id.btnCancel);
+
+        equalizeButtonWidths(buttonRow, btnRemind, btnSilent, btnCancel);
 
         int safeInitial = initialMinutes >= 1 ? initialMinutes : ParkingPrefs.DEFAULT_REMINDER_MINUTES;
         seekBar.setMax(MAX_SLIDER_MINUTES);
@@ -139,6 +142,41 @@ public class ReminderDialogHelper {
         Window window = dialog.getWindow();
         if (window != null) {
             window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+    }
+
+    private static void equalizeButtonWidths(View buttonRow, Button... buttons) {
+        int unspec = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+        int maxMeasured = 0;
+        for (Button btn : buttons) {
+            btn.measure(unspec, unspec);
+            maxMeasured = Math.max(maxMeasured, btn.getMeasuredWidth());
+        }
+        if (maxMeasured > 0) {
+            setButtonWidths(maxMeasured, buttons);
+        }
+
+        final int targetWidth = maxMeasured;
+        buttonRow.post(() -> {
+            int rowWidth = buttonRow.getWidth();
+            if (rowWidth <= 0) {
+                return;
+            }
+            int minGapPx = Math.round(6f * buttonRow.getResources().getDisplayMetrics().density);
+            int maxAllowedPerButton = (rowWidth - (minGapPx * 2)) / buttons.length;
+            if (targetWidth > maxAllowedPerButton && maxAllowedPerButton > 0) {
+                setButtonWidths(maxAllowedPerButton, buttons);
+            }
+        });
+    }
+
+    private static void setButtonWidths(int widthPx, Button... buttons) {
+        for (Button btn : buttons) {
+            ViewGroup.LayoutParams lp = btn.getLayoutParams();
+            if (lp != null && lp.width != widthPx) {
+                lp.width = widthPx;
+                btn.setLayoutParams(lp);
+            }
         }
     }
 
